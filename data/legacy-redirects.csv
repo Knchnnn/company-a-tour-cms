@@ -1,0 +1,4 @@
+# Old URL on the previous site, new URL on this site. One pair per line: old,new
+# Add your real old URLs here, for example:  /old-page,/packages
+# Lines starting with # are ignored. Paths only, no domain. Redeploy after editing.
+old,new
