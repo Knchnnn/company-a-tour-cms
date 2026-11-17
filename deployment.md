@@ -1,7 +1,7 @@
 # Deployment and running guide
 
-- **GitHub repository (public):** ADD YOUR GITHUB URL HERE
-- **Live app:** ADD YOUR LIVE URL HERE (leave "not deployed" if you did not deploy)
+- **GitHub repository (public):** https://github.com/Knchnnn/company-a-tour-cms.git
+- **Live app:** https://company-a-tour-cms.vercel.app/
 
 ---
 
@@ -79,24 +79,3 @@ The travellers need no login: they browse the public site and send an enquiry.
 | `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL` | recommended | contact details shown on the site |
 | `NEXT_PUBLIC_IMAGE_HOSTS` | optional | extra image hosts, if photos are not on Unsplash |
 | `SEED_PASSWORD` | optional, only when seeding | password given to the demo staff accounts |
-
----
-
-## 5. Before real customers use it
-- Change the demo staff passwords (or run the seed with your own `SEED_PASSWORD`) and remove demo accounts you do not need.
-- Replace the sample photos (upload your own in the editors) and the company contact details. Uploaded photos live in the database; for a very large photo library, move them to a storage service such as S3 or Cloudinary.
-- Fill `data/legacy-redirects.csv` with the 140 old URLs and redeploy.
-- Connect a real email and WhatsApp provider in `src/lib/messaging.ts`. Messages are simulated today.
-- Have the privacy notice reviewed (DPDP Act 2023).
-- Switch on database backups in your Postgres host.
-
-## 6. If something goes wrong
-| Problem | Fix |
-|---|---|
-| Pages are empty after the first deploy | the tables were created after the build: run step 3 against the live database, then redeploy (or wait 60 seconds) |
-| "AUTH_SECRET is missing…" error on sign in | set `AUTH_SECRET` in the host and redeploy |
-| Photos from a link do not load | add the photo host to `NEXT_PUBLIC_IMAGE_HOSTS` (or use Unsplash links). Photos you upload yourself need nothing |
-| "Upload failed" or "larger than 4 MB" | choose a smaller photo; the host limits request size to about 4.5 MB. Photos are shrunk automatically first |
-| `/api/health` says `database: down` | check `DATABASE_URL` in the host; with Neon use the connection string that ends with `sslmode=require` |
-| Too many database connections | use the pooled connection string from Neon |
-| Changes do not show on the public site | public pages refresh within 60 seconds and instantly after a save in the admin |

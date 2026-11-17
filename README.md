@@ -47,12 +47,6 @@ npm run db:studio   # browse the database
 - **AI safety rules:** extracted fields sit beside the original message and can be corrected; nothing is sent until a person presses Send; prices in suggestions and drafts come only from the package price table. Without `OPENAI_API_KEY` a built-in rules engine does the extraction.
 - **Quotes:** built from a package and season price, with a public link `/quote/<token>`. *Download PDF* uses the browser's Save as PDF (print stylesheet).
 
-## Things to replace before launch
-
-- Company phone, email and city: `src/lib/site.ts` (or `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_EMAIL`).
-- Sample photos (Unsplash links) with the company's own. Paste image links into the editor; add your image host to `NEXT_PUBLIC_IMAGE_HOSTS` so it is optimised.
-- The 140 legacy redirects: `data/legacy-redirects.csv`.
-- Privacy notice text (`/privacy`) after legal review.
 
 ## Mocked or simulated (as agreed for this phase)
 
